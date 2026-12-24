@@ -9,3 +9,5 @@ settle.
 random chain). It needs only the Python standard library.
 
 Math Brain: https://github.com/yspennstate/math-brain-public and https://yspennstate.github.io/math-brain/
+
+DOI: [10.5281/zenodo.25598202](https://doi.org/10.5281/zenodo.25598202)
