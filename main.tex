@@ -1,0 +1,752 @@
+\pdfgentounicode=1
+\input{glyphtounicode}
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array,longtable,booktabs}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\pdflinkmargin}{0pt}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\renewcommand{\Im}{\operatorname{Im}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\hypersetup{pdftitle={Nearsightedness of Non-interacting Fermions under Arbitrary Changes of the Exterior},pdfauthor={Yitzchak Shmalo}}
+
+\title{Nearsightedness of Non-interacting Fermions\\under Arbitrary Changes of the Exterior}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove two forms of Kohn's principle of nearsightedness for non-interacting fermions, with everything outside a ball
+of radius $R$ changed arbitrarily. Let $H'$ be self-adjoint and act on the ball like a one-particle Hamiltonian $H$,
+and compare their spectral projections below an energy $\mu$. If $H$ is a magnetic Schr\"odinger operator with bounded
+potential and a spectral gap at $\mu$, the projections, compressed to a fixed central ball, differ by at most $C(1+R)e^{-2\alpha R}$, with $\alpha$ a
+Combes--Thomas rate of $H$, even when $H'$ has no gap. If $H$ is the Anderson model with fractional moment
+localization, the difference at the centre is bounded, uniformly over all such $H'$, by a random quantity which is
+exponentially small in mean and almost surely. Both bounds follow from one identity for cut-off resolvents. For lattice operators with nearest neighbour hopping, the classical Chebyshev--Markov--Stieltjes
+inequalities also bound the difference at the centre by the Christoffel function of $H$ at $\mu$, with no spectral
+assumption; on a half-line this function is the supremum of the difference between two such operators.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} Primary 81Q10; Secondary 35J10, 42C05, 47B80, 82B44.
+
+\noindent\textit{Keywords.} Nearsightedness, spectral projection, density matrix, spectral gap, Anderson localization,
+moment problem, Christoffel function.
+
+
+\section{Introduction}\label{sec:intro}
+
+\subsection*{The question}
+
+Kohn's principle of nearsightedness \cite{Kohn96} states that at a fixed chemical potential the electron density near a
+point depends little on the potential far from that point. Prodan and Kohn \cite{PK05} sharpened it for fermions in an
+external potential. For perturbations supported outside a ball of radius $R$, \emph{of any amplitude}, the change of
+the density at the centre should tend to zero as $R\to\infty$. They described power laws for ordered gapless systems,
+exponential decay for ordered gapped systems, and exponential decay for disordered systems, gapped or ungapped. In one
+dimension they also computed, to lowest order in its strength, the effect of a weak random potential added to a periodic
+one on the averaged density response. It lengthens the range in insulators and shortens it in metals, and they
+conjectured that this remains true for disorder more generally. Prodan \cite{Pro06} gave proofs with sharp constants
+for periodic metals and insulators in one dimension, including perturbations which create bound states or continuous
+spectrum in the gap.
+
+\phantomsection\label{def:question}For non-interacting particles the statement concerns spectral projections. Write
+$P=1_{(-\infty,\mu)}(H)$ and $P'=1_{(-\infty,\mu)}(H')$, where $H'=H$ on the ball $B_R$ and $H'$ is arbitrary
+elsewhere. The question is how close $P$ and $P'$ are on a smaller ball. Nothing is known about the spectrum of $H'$:
+a gap of $H$ may be filled by surface states or impurity states of $H'$. So the usual contour integral around the
+occupied spectrum of $H'$ is not available.
+
+\subsection*{Known results}
+
+For a single gapped operator the kernel of $P$ decays exponentially. This follows from the Combes--Thomas estimate
+\cite{CT73}; sharp rates are obtained in \cite{PGP06}, and \cite{BBR13} reviews the question for sparse matrices. For
+the Anderson model in the localized regime, decay of the Fermi projection was proved through fractional moments
+\cite{AM93,AG98}; see the book \cite{AW15}.
+
+Comparing two projections is a different matter. For periodic operators in one dimension this is the work of
+\cite{Pro06}. Teufel \cite{Teu26} treats gapped lattice fermions with weak interactions. There every state of low
+excitation energy of a system that agrees with the bulk interaction in a region has, deep inside that region, the local
+expectations of the bulk ground state, for every exterior interaction of the same local class, that is, with a finite
+local norm, provided each term that crosses the boundary of the region is the bulk term or zero. For exponentially localized bulk
+interactions the error is bounded by a stretched exponential of the distance, with any exponent below one. For
+non-interacting fermions this covers, with that rate, the gapped lattice case of the question above when the exterior is
+again a lattice system of this class. For weakly interacting gapped fermions, Becker, Singh and Teufel \cite{BST26} prove that
+equilibrium states at every positive temperature are stable in the same way under distant defects of any strength. For weakly interacting spin systems with gapped on-site terms, Henheik, Teufel and Wessel
+\cite{HTW22} showed that arbitrarily strong distant perturbations change the ground state only by an exponentially small
+amount locally. For bounded nearest neighbour lattice operators with a gap, an exponentially small change of the diagonal entries of
+$P$ also follows from classical moment inequalities (\cref{sec:moments}). For random Schr\"odinger operators in the continuum,
+Dietlein, Gebert and M\"uller \cite{DGM19} bounded the difference of suitable functions of $H$ and of $H'$, of bounded variation,
+between two unit cubes in the region of complete localization. There $H'-H$ is a bounded potential of compact support, or $H'$ is
+a Dirichlet restriction. Under localization of the operator on the plane alone, Elgart, Graf and Schenker
+\cite{EGS05} proved that a suitably defined edge Hall conductance of a half-plane operator equals the bulk one. In electronic structure
+theory, locality in tight binding models of crystalline defects is
+studied in \cite{CO16}. The recursion method of Haydock, Heine and Kelly \cite{HHK72,Nex78} rests on the fact that
+finitely many moments of a local spectral measure are determined by a finite neighbourhood. The convergence of such
+local approximations is analysed in \cite{TCO22}.
+
+\subsection*{Main results}
+
+We prove that a gap, or localization, of the reference operator alone already gives exponential nearsightedness under
+every change of the exterior. The operator $H'$ acts on a
+space $L^2(B_R)\oplus\cK$, respectively $\ell^2(B_{R+1})\oplus\cK$, with an arbitrary Hilbert space $\cK$. This allows
+domains with any boundary condition, other geometries outside the ball and coupling to reservoirs. $H'$ need not be
+bounded below.
+
+\phantomsection\label{def:H}Let $d\ge1$, let $A\in C^1(\RR^d,\RR^d)$, let $V\in L^\infty(\RR^d)$ be real, and let
+$H=D\cdot D+V$ on $L^2(\RR^d)$ with $D=-i\nabla-A$, defined through its quadratic form. Let $B_r=\{x:\abs x<r\}$. We
+say that a self-adjoint operator $H'$ on $L^2(B_R)\oplus\cK$ \emph{agrees with $H$ on $B_R$} if every $u$ in the domain
+of $H$ with compact support in $B_R$ is in the domain of $H'$ and $H'u=Hu$.
+
+\begin{theorem}\label{thm:gap}
+\phantomsection\label{def:gap}Suppose $\dist(\mu,\sigma(H))\ge\Delta>0$. There are $\alpha>0$, depending only on $\Delta$, $\mu$ and
+$\norm V_\infty$, and $C$, depending on these and on $d$, such that for all $\rho>0$, all $R\ge\rho+2$ and every $H'$
+that agrees with $H$ on $B_R$,
+\[
+\norm{1_{B_\rho}\bigl(1_{(-\infty,\mu)}(H')-1_{(-\infty,\mu)}(H)\bigr)1_{B_\rho}}\le C(1+L)\,e^{-2\alpha L},
+\qquad L=R-\rho .
+\]
+The same holds with $(-\infty,\mu]$ in place of $(-\infty,\mu)$.
+\end{theorem}
+
+In words, changing the world outside the ball, however strongly, moves the density matrix near the centre by an amount
+that is exponentially small in the distance to the boundary of the ball. The rate is twice the decay rate of the
+resolvent of $H$, because the error enters quadratically. The bound does not
+see $A$, so it is uniform in magnetic fields that keep the gap. For example, let $H$ be a Chern insulator and $H'$ its
+restriction to a disc or a half-space containing $B_R$. Edge states then appear in the gap of $H'$, and the two
+projections still agree on $B_\rho$ up to the error of the theorem. For an inversion symmetric periodic insulator in one
+dimension, perturbed by another potential, Prodan \cite{Pro06} proved exponential decay with sharp asymptotic rates, also when there are states
+in the gap; the rate then depends on where these states lie relative to $\mu$. On a lattice the proof of \cref{thm:gap} carries over to bounded self-adjoint operators whose hopping has finite
+range. One takes for the cut-off the indicator of $B_R$. Its commutator with $H$ is then bounded and supported within
+the hopping range of the boundary of $B_R$, the Combes--Thomas bound holds for such operators, no Caccioppoli
+inequality is needed, and in the bound $R$ is reduced by the hopping range. Here $H'$ agrees with $H$ if it acts on
+$\delta_x$ as $H$ does for every $x\in B_R$, on a space which contains $B_R$ and every site that $H$ connects to $B_R$. For
+lattice exteriors of this local class
+\cite{Teu26} gives a stretched exponential bound, and allows weak
+interactions.
+
+\phantomsection\label{def:anderson}For the second theorem let $H=T+\beta V$ on $\ell^2(\ZZ^d)$, where
+$(Tu)(x)=\sum_{\abs{y-x}_1=1}u(y)$, $\beta>0$, and the $V(x)$ are independent and identically distributed with a
+bounded density $q$ of compact support. Let $B_R=\{x:\abs x_1\le R\}$, write $\delta_x$ for the unit vector at $x$ and
+$G(x,y;z)$ for the matrix elements of $(H-z)^{-1}$. Let $\cA_R$ be the set of self-adjoint operators $H'$ on
+$\ell^2(B_{R+1})\oplus\cK$, with $\cK$ arbitrary, such that $H'\delta_x=H\delta_x$ for all $x\in B_R$. We assume that
+there are $s\in(0,1)$, $C_s$ and $\sigma>0$ with
+\begin{equation}\label{eq:FM}
+\EE\,\abs{G(x,0;\mu+it)}^s\le C_s\,e^{-\sigma\abs x_1}\qquad(x\in\ZZ^d,\ 0<t\le1).
+\end{equation}
+This holds for every $\mu$ when $\beta$ is large \cite{AM93,AW15}.
+
+\begin{theorem}\label{thm:anderson}
+Assume \eqref{eq:FM}. \phantomsection\label{def:XR}There are $C,\kappa>0$ and random variables $X_R\ge0$, one for each integer $R\ge0$, with
+$\EE X_R\le Ce^{-\kappa R}$ such that almost surely, for all integers $R\ge0$ and all $H'\in\cA_R$,
+\[
+\abs{\ip{\delta_0}{\bigl(1_{(-\infty,\mu]}(H')-1_{(-\infty,\mu]}(H)\bigr)\delta_0}}\le X_R .
+\]
+The same holds with $(-\infty,\mu)$. Consequently, almost surely $X_R\le e^{-\kappa R/2}$ for all large $R$.
+\end{theorem}
+
+The energy $\mu$ may lie inside the spectrum, where there is no gap. The exterior may depend on the realization of the
+disorder in any way, since the supremum over $\cA_R$ is inside the expectation. In comparison with \cite{DGM19}, the
+change of $H$ need not be local, bounded or a restriction, and the constants do not depend on it; the setting there is
+the continuum, with two localized observation cubes. Prodan and Kohn \cite{PK05} stated that for disordered systems,
+gapped or ungapped, the decay is exponential. \Cref{thm:anderson} proves this for the Anderson model, at the Fermi
+energies where \eqref{eq:FM} holds and for every exterior.
+
+\phantomsection\label{def:rate}The content of \cref{thm:gap,thm:anderson} is the rate. Convergence alone, as $R\to\infty$, needs neither a gap nor
+localization. The elements of the domain of $H$ with compact support form a core of $H$: multiply an element of the
+domain by smooth cut-offs on larger and larger balls. On the lattice the finitely supported vectors are a core. If $u$
+belongs to such a core and $R$ is large, then $(H'-z)u=(H-z)u$, hence $(H'-z)^{-1}(H-z)u=u$ for every $z\notin\RR$ and
+every $H'$ which agrees with $H$ on $B_R$. The vectors $(H-z)u$ are dense and
+$\norm{(H'-z)^{-1}}\le1/\abs{\Im z}$. Hence $(H'-z)^{-1}1_{B_R}f\to(H-z)^{-1}f$ for every $f$, uniformly in $H'$. This
+is the argument of the core criterion for strong resolvent convergence \cite[Theorem VIII.25]{RS80}, carried out
+uniformly in the exterior. So the spectral measures of $1_{B_R}f$ for $H'$ converge weakly to the spectral measure of
+$f$ for $H$, and $\sup_{H'}\abs{\ip{1_{B_R}f}{P'1_{B_R}f}-\ip{f}{Pf}}\to0$ whenever $\mu$ is not an eigenvalue of $H$,
+compare \cite[Theorem VIII.24]{RS80}. This is a statement about one vector at a time, not about the operator norm on
+$B_\rho$. In the Anderson model a given $\mu$ is almost surely not an
+eigenvalue \cite{AW15}. So for every fixed energy $\mu$ and every disorder strength,
+$\sup_{H'\in\cA_R}\abs{\ip{\delta_0}{(P'-P)\delta_0}}\to0$ almost surely.
+
+\subsection*{Method, and what the radius alone gives}
+
+Both theorems rest on two lemmas (\cref{sec:lemmas}). The first is an identity which writes the difference of the two
+resolvents through a commutator of $H$ with a cut-off, evaluated on the resolvent of $H$ alone. The second turns bounds
+on that commutator into bounds on spectral projections, without a contour that avoids the spectrum of $H'$. The idea
+is that the resolvent of $H$, applied to a vector near the centre, is small on the shell where the two operators start
+to differ, and that this smallness alone controls the difference.
+
+\phantomsection\label{def:chrintro}If $H$ and $H'$ are lattice operators with hopping between neighbours, their local spectral measures have the same
+moments up to order $2R+2$. The Chebyshev--Markov--Stieltjes inequalities \cite{Akh65,Fre71} then bound the difference
+of $\ip{\delta_0}{P\delta_0}$ and $\ip{\delta_0}{P'\delta_0}$ by the Christoffel function $\lambda_{R+2}(\mu)$ of $H$,
+with no assumption of a gap or of localization. These inequalities are classical; \cref{sec:moments} records what they
+say about nearsightedness. On a half-line the bound is the exact supremum
+over pairs of operators that agree with $H$ on $B_R$. It is of order $1/R$ for the free chain, and it
+decays like $e^{-2\gamma(\mu)R}$, with $\gamma$ the Lyapunov exponent, for a random chain at any disorder strength.
+
+\Cref{sec:lemmas} contains the two lemmas, \cref{sec:gap,sec:anderson} the proofs of the two theorems,
+\cref{sec:moments} the bounds from moments and \cref{sec:open} open problems. \phantomsection\label{def:norms}Scalar products $\ip{\cdot}{\cdot}$ are linear in the second entry, the norms $\norm{\cdot}$ are Hilbert space or operator
+norms, $1_I$ denotes the indicator of a set $I$ or the corresponding spectral projection, and $C$ is a constant that
+may change from line to line. In $o(R)$ the limit is $R\to\infty$. The symbols are listed in the \hyperref[sec:notation]{table of notation} at the end.
+
+\section{Two lemmas}\label{sec:lemmas}
+
+\phantomsection\label{def:spaces}Let $\fh_0$, $\fh_1$ and $\cK$ be Hilbert spaces, and let $H$ and $H'$ be self-adjoint
+operators on $\fh=\fh_0\oplus\fh_1$ and on $\fh'=\fh_0\oplus\cK$. The space $\fh_0$ is the common part. For
+$z\notin\RR$ put $G(z)=(H-z)^{-1}$ and $G'(z)=(H'-z)^{-1}$. Vectors of $\fh_0$ are regarded as vectors of $\fh$ and of
+$\fh'$.
+
+\begin{lemma}\label{lem:identity}
+Let $f\in\fh_0$ and $z\notin\RR$. Suppose that for $w=z$ and $w=\bar z$ there are vectors $u_w\in\fh_0$, lying in the
+domains of $H$ and of $H'$, and $g_w\in\fh_0$ such that
+\begin{equation}\label{eq:agree}
+(H-w)u_w=f+g_w=(H'-w)u_w .
+\end{equation}
+Then
+\begin{equation}\label{eq:identity}
+\ip{f}{(G'(z)-G(z))f}=\ip{G'(\bar z)g_{\bar z}}{g_z}-\ip{G(\bar z)g_{\bar z}}{g_z}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $(H'-z)u_z=f+g_z$, we have $G'(z)f=u_z-G'(z)g_z$. Hence
+$\ip{f}{G'(z)f}=\ip{f}{u_z}-\ip{G'(\bar z)f}{g_z}$, and $G'(\bar z)f=u_{\bar z}-G'(\bar z)g_{\bar z}$. Therefore
+\[
+\ip{f}{G'(z)f}=\ip{f}{u_z}-\ip{u_{\bar z}}{g_z}+\ip{G'(\bar z)g_{\bar z}}{g_z}.
+\]
+The same computation with $H$ in place of $H'$ gives this formula with $G$ in place of $G'$. Subtract.
+\end{proof}
+
+\phantomsection\label{def:theta}In the applications $u_w=\theta G(w)f$, where the cut-off $\theta$ equals one on the support of $f$, and
+$g_w=[H,\theta]G(w)f$. The first equality in \eqref{eq:agree} is then an identity for $H$. The second holds because
+$H'$ agrees with $H$ on the support of $\theta$.
+
+\leavevmode\phantomsection\label{def:mY}Fix $\mu\in\RR$ and a unit vector $f\in\fh_0$, and let $\nu$ and $\nu'$ be the
+spectral measures of $f$ for $H$ and $H'$. Assume that the hypothesis of \cref{lem:identity} holds at $z=\mu+it$ for
+every $t>0$, with vectors $g_w$ which depend measurably on $t$. For $t>0$ put
+\[
+m(t)=\Im\ip{f}{G(\mu+it)f}=\int\frac{t\,d\nu(x)}{(x-\mu)^2+t^2},\qquad
+Y(t)=\max\bigl(\norm{g_{\mu+it}},\norm{g_{\mu-it}}\bigr).
+\]
+
+\begin{lemma}\label{lem:compare}
+\phantomsection\label{def:I}Let $I$ be $(-\infty,\mu)$ or $(-\infty,\mu]$ and let $0<\eta\le1$. Then
+$\abs{\nu'(I)-\nu(I)}\le\mathcal E(\eta)$, where
+\begin{align}\label{eq:E}
+\mathcal E(\eta)={}&\eta+\eta\,m(\eta)+\tfrac12\min\bigl(1,4Y(\eta)^2\bigr)+2\eta\int_\eta^1\frac{m(t)}{t}\,dt
++\frac\eta2\int_\eta^1\frac{\min(1,4Y(t)^2)}{t^2}\,dt\notag\\
+&+\frac1\pi\int_\eta^1\frac{\min(1,2Y(t)^2)}{t}\,dt+\frac2\pi\int_1^\infty\frac{Y(t)^2}{t}\,dt .
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:hD}Let $h=1_{(-\infty,\mu)}+\frac12 1_{\{\mu\}}$. For every real $x$,
+$h(x)=\frac12-\frac1\pi\int_0^\infty\frac{x-\mu}{(x-\mu)^2+t^2}\,dt$, and the integrals over $(0,T)$ are bounded by
+$\pi/2$ uniformly in $x$ and $T$. By dominated convergence,
+\[
+\int h\,d\nu'-\int h\,d\nu=-\frac1\pi\int_0^\infty D(t)\,dt,\qquad
+D(t)=\Re\ip{f}{\bigl(G'(\mu+it)-G(\mu+it)\bigr)f}.
+\]
+\emph{Small $t$.} \phantomsection\label{def:omega}For $\omega=\nu$ or $\nu'$, integrating $\abs{x-\mu}/((x-\mu)^2+t^2)$ over $(0,\eta)$ gives at most
+$\frac\pi2\min(1,\eta/\abs{x-\mu})$. Since $\min(1,\eta/r)=\eta\int_\eta^\infty 1_{\{r<t\}}t^{-2}\,dt$, the
+contribution of $\omega$ to $\frac1\pi\int_0^\eta$ is at most
+$\frac\eta2\int_\eta^\infty\omega(\abs{x-\mu}<t)\,t^{-2}\,dt\le
+\frac\eta2\bigl(\int_\eta^1\omega(\abs{x-\mu}<t)\,t^{-2}\,dt+1\bigr)$. Now
+$\nu(\abs{x-\mu}<t)\le 2t\,m(t)$. For $\nu'$ the same bound holds with
+$m'(t)=\Im\ip{f}{G'(\mu+it)f}$, and \eqref{eq:identity} gives $m'(t)\le m(t)+2Y(t)^2/t$. Hence
+\begin{equation}\label{eq:nuprime}
+\nu'(\abs{x-\mu}<t)\le 2t\,m(t)+\min\bigl(1,4Y(t)^2\bigr).
+\end{equation}
+Adding the two contributions gives at most
+$\eta+2\eta\int_\eta^1 m(t)t^{-1}dt+\frac\eta2\int_\eta^1\min(1,4Y^2)t^{-2}dt$.
+
+\emph{Larger $t$.} By \eqref{eq:identity}, $\abs{D(t)}\le 2Y(t)^2/t$, and each of the two resolvents contributes at
+most $1/(2t)$ to $\abs{D(t)}$, so $\abs{D(t)}\le 1/t$. This gives the last two terms of \eqref{eq:E}.
+
+Finally, $1_I$ differs from $h$ by $\frac12 1_{\{\mu\}}$ in absolute value, so the passage from $h$ to $1_I$ costs at
+most $\frac12\max(\nu(\{\mu\}),\nu'(\{\mu\}))$. By \eqref{eq:nuprime} with $t=\eta$ this is at most
+$\eta\,m(\eta)+\frac12\min(1,4Y(\eta)^2)$.
+\end{proof}
+
+\section{Proof of the gapped case}\label{sec:gap}
+
+This section proves \cref{thm:gap}. It needs a Combes--Thomas bound \cite{CT73} and a Caccioppoli inequality, both
+with the uniformity in $\Im z$ that \cref{lem:compare} requires.
+
+\begin{lemma}\label{lem:CT}
+Under the assumption of \cref{thm:gap} there is $\alpha>0$, depending only on $\Delta$, $\mu$ and $\norm V_\infty$,
+such that for $0<\rho<r<r'$ and all $t>0$,
+\[
+\norm{1_{\{r<\abs x<r'\}}G(\mu\pm it)1_{B_\rho}}\le\frac{2e^{-\alpha(r-\rho-1)}}{\max(\Delta,t)} .
+\]
+\end{lemma}
+
+\begin{proof}
+\phantomsection\label{def:CTweights}Let $z=\mu\pm it$. Take a smooth radial function $w$, bounded with bounded derivatives, with $w=0$ on $B_\rho$,
+$\abs{\nabla w}\le\alpha$ and $-w\ge\alpha(\abs x-\rho-1)$ on $B_{r'}\setminus B_\rho$. Multiplication by $e^{\pm w}$
+preserves the form domain of $H$, and as a form $H_w=e^{-w}He^{w}$ equals $H+Q$, where
+\[
+\ip{v}{Qu}=-i\ip{Dv}{u\nabla w}-i\ip{v\nabla w}{Du}-\ip{v}{\abs{\nabla w}^2u}.
+\]
+Put $M=\abs{H-z}$ and $U=(H-z)M^{-1}$. Then $U$ is unitary and $M\ge\max(\Delta,t)$. For $u=M^{-1/2}h$,
+\[
+\norm{Du}^2=\ip{u}{(H-V)u}\le\ip{u}{\abs{H-\mu}u}+(\abs\mu+\norm V_\infty)\norm u^2\le c_1^2\norm h^2,
+\qquad c_1^2=1+\frac{\abs\mu+\norm V_\infty}{\Delta}.
+\]
+Hence $B=M^{-1/2}QM^{-1/2}$ satisfies $\norm B\le 2\alpha c_1\Delta^{-1/2}+\alpha^2\Delta^{-1}$, which is at most $1/2$
+for $\alpha=\min(1,\sqrt\Delta/(8c_1))$. Since $H_w-z=M^{1/2}(U+B)M^{1/2}$, we get
+$\norm{(H_w-z)^{-1}}\le 2/\max(\Delta,t)$. Finally $G(z)=e^{w}(H_w-z)^{-1}e^{-w}$, with $e^{-w}=1$ on $B_\rho$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:gap}]
+The rate $\alpha$ is that of \cref{lem:CT}. Let $f\in L^2(B_\rho)$ be a unit vector. \phantomsection\label{def:cutoff}Take a smooth radial $\theta$ with $\theta=1$ on $B_{R-1}$, $\theta=0$
+outside $B_{R-1/2}$, and first and second derivatives bounded independently of $R$. For $w=\mu\pm it$ let $u=G(w)f$.
+Then $\theta u$ is in the domain of $H$, has compact support in $B_R$, and $(H-w)\theta u=f+g_w$ with
+\[
+g_w=[H,\theta]u=-(\nabla^2\theta)u-2i\,\nabla\theta\cdot Du .
+\]
+Thus the hypothesis of \cref{lem:identity} holds with $\fh_0=L^2(B_R)$ and $u_w=\theta u$. The vector $g_w$ lives on
+the shell $S=\{R-1\le\abs x\le R-\frac12\}$. Let $S_+=\{R-\frac32<\abs x<R\}$, which does not meet $B_\rho$, and take
+$\chi\in C_c^\infty(S_+)$ with $0\le\chi\le1$, $\chi=1$ on $S$ and $\abs{\nabla\chi}\le5$. On $S_+$ we have
+$(H-w)u=0$, and the real part of $\ip{\chi^2u}{(H-w)u}=0$ is
+\[
+\norm{D(\chi u)}^2=\norm{u\nabla\chi}^2+\int(\mu-V)\chi^2\abs u^2\,dx .
+\]
+Only the real part $\mu$ of $w$ enters. Hence $\norm{Du}_{L^2(S)}\le c\,\norm u_{L^2(S_+)}$ and
+$\norm{g_w}\le c\,\norm u_{L^2(S_+)}$, with $c$ independent of $R$ and $t$. By \cref{lem:CT},
+\[
+Y(t)\le\frac{c_2\,e^{-\alpha L}}{\max(1,t)},\qquad m(t)\le\frac{t}{\Delta^2},
+\]
+where the second bound uses the gap of $H$. Apply \cref{lem:compare} with $\eta=e^{-2\alpha L}$. In \eqref{eq:E},
+every term except the one with $\frac1\pi\int_\eta^1$ is at most a constant multiple of $e^{-2\alpha L}$. In that term
+$\int_\eta^1 2Y(t)^2t^{-1}dt\le 4c_2^2\alpha L\,e^{-2\alpha L}$. This bounds $\abs{\ip{f}{(P'-P)f}}$, where $P$ and
+$P'$ are the two projections. The compression of $P'-P$ to $L^2(B_\rho)$ is self-adjoint, so the bound on its
+quadratic form is a bound on its norm.
+\end{proof}
+
+\section{Proof for the Anderson model}\label{sec:anderson}
+
+This section proves \cref{thm:anderson}, with the notation and the assumption \eqref{eq:FM} of the introduction.
+
+\begin{proof}[Proof of \cref{thm:anderson}]
+\phantomsection\label{def:shell}Let $w=\mu\pm it$, $\theta=1_{B_R}$, $f=\delta_0$, $u_w=\theta(H-w)^{-1}\delta_0$ and
+$g_w=[T,\theta](H-w)^{-1}\delta_0$. Then $(H-w)u_w=\delta_0+g_w$, and $(H'-w)u_w$ is the same vector because $u_w$ is
+supported in $B_R$. So \cref{lem:identity} applies with $\fh_0=\ell^2(B_{R+1})$. The vector $g_w$ is supported on
+$\Sigma_R=\{y:\abs y_1\in\{R,R+1\}\}$, and counting neighbours, using $G(y,0;\bar z)=\overline{G(y,0;z)}$,
+\begin{equation}\label{eq:shell}
+Y(t)^2\le 4d^2\sum_{y\in\Sigma_R}\abs{G(y,0;\mu+it)}^2 .
+\end{equation}
+\phantomsection\label{def:epsR}The smaller of $1$ and a nonnegative number is at most its power $s/2$, and that power is subadditive,
+so \eqref{eq:FM} gives, uniformly in $t\in(0,1]$,
+\[
+\EE\min\bigl(1,4Y(t)^2\bigr)\le\varepsilon_R:=(4d)^s\,C_s\,\#\Sigma_R\,e^{-\sigma R}.
+\]
+The function $m(t)=\Im G(0,0;\mu+it)$ satisfies $\EE\,m(t)\le M=\pi\norm q_\infty/\beta$: as a function of $V(0)$,
+$G(0,0;z)=(\beta V(0)-\zeta)^{-1}$ with $\Im\zeta>0$ independent of $V(0)$, and one integrates in $V(0)$ first.
+For $t\ge1$ the Combes--Thomas estimate is elementary: with $\kappa_0=\log(1+1/(4d))$, conjugating $T$ by
+$e^{\pm\kappa_0\min(\abs x_1,n)}$ changes it by an operator of norm at most $1/2$, so
+$\abs{G(y,0;\mu+it)}\le(2/t)e^{-\kappa_0\abs y_1}$.
+
+Let $\eta=e^{-\sigma R}$ and let $X_R=\mathcal E(\eta)$ be the right side of \eqref{eq:E} with $Y(t)$ replaced by the
+bound \eqref{eq:shell}. It depends on $H$ alone, and \cref{lem:compare} gives the stated inequality for every
+$H'\in\cA_R$. Taking expectations in \eqref{eq:E} term by term,
+\[
+\EE X_R\le\eta+\eta M+\frac{\varepsilon_R}{2}+2\eta M\sigma R+\frac{\varepsilon_R}{2}+\frac{\varepsilon_R\,\sigma R}{\pi}
++\frac{16d^2}{\pi}\,\#\Sigma_R\,e^{-2\kappa_0R}.
+\]
+Since $\#\Sigma_R$ grows like $R^{d-1}$, this is at most $Ce^{-\kappa R}$ for every
+$\kappa<\min(\sigma,2\kappa_0)$. The last statement follows from Markov's inequality and the Borel--Cantelli lemma.
+\end{proof}
+
+The assumption \eqref{eq:FM} is used only for the reference operator. In the continuum, fractional moment bounds of the
+same kind are proved in \cite{AENSS06}; extending \cref{thm:anderson} to that setting requires them in operator norm on
+the shell.
+
+\section{What the radius alone gives}\label{sec:moments}
+
+\phantomsection\label{def:Christoffel}For a probability measure $\nu$ on $\RR$ with finite moments and $N\ge1$, the
+\emph{Christoffel function} is
+\[
+\lambda_N(\mu)=\min\Bigl\{\int p^2\,d\nu:\ p \text{ a polynomial of degree at most } N-1,\ p(\mu)=1\Bigr\}.
+\]
+If $\nu$ has at least $N$ points in its support and $p_0,p_1,\dots$ are its orthonormal polynomials, then
+$\lambda_N(\mu)=\bigl(\sum_{k<N}p_k(\mu)^2\bigr)^{-1}$. It depends only on the moments of order at most $2N-2$.
+
+\phantomsection\label{def:graph}Let $X$ be the vertex set of a locally finite graph, for instance $\ZZ^d$, and let $B_R$ be the ball of integer radius $R\ge0$ in
+the graph distance about a vertex $x_0$. Let $H$ be self-adjoint on $\ell^2(X)$, with the finitely supported vectors in
+its domain and $H_{xy}=0$ unless $x$ and $y$ are equal or adjacent. Let $H'$ be self-adjoint on
+$\ell^2(B_{R+1})\oplus\cK$ with $H'\delta_x=H\delta_x$ for $x\in B_R$. Let $\nu$ and $\nu'$ be the
+spectral measures of $\delta_{x_0}$. The following is the classical inequality of Chebyshev, Markov and Stieltjes, in
+the form of \cite{Akh65,Fre71}, applied to these two measures.
+
+\begin{proposition}\label{prop:CMS}
+For $I=(-\infty,\mu)$ and $I=(-\infty,\mu]$ one has $\abs{\nu'(I)-\nu(I)}\le\lambda_{R+2}(\mu)$.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{def:j}For $j\le R+1$ the vector $H^j\delta_{x_0}$ is obtained by applying $H$ to vectors supported in $B_R$, so
+$H'^j\delta_{x_0}=H^j\delta_{x_0}$. Hence $\nu$ and $\nu'$ have the same moments of order at most $2R+2$. The
+Chebyshev--Markov--Stieltjes inequalities place the masses $\nu(I)$ of all measures with these moments in one interval
+of length $\lambda_{R+2}(\mu)$.
+\end{proof}
+
+Three consequences follow from known bounds for $\lambda_N$. First, if $H$ is bounded and $\mu$ is not an eigenvalue
+with an eigenvector seen by $\delta_{x_0}$, then $\lambda_N(\mu)\to\nu(\{\mu\})=0$, so nearsightedness holds at such
+energies with no further assumption. \phantomsection\label{def:cheb}Second, if $0<\Delta<M$ and the spectrum of $H$ lies in
+$[\mu-M,\mu-\Delta]\cup[\mu+\Delta,\mu+M]$, then testing with the Chebyshev polynomial $T_n$, $n=\lfloor(R+1)/2\rfloor$,
+of the argument $(M^2+\Delta^2-2(x-\mu)^2)/(M^2-\Delta^2)$, normalized at $x=\mu$, gives
+\[
+\abs{\nu'(I)-\nu(I)}\le 4\Bigl(\frac{M-\Delta}{M+\Delta}\Bigr)^{2n},
+\]
+the same polynomial approximation that gives decay of density matrices \cite{BBR13}.
+
+\leavevmode\phantomsection\label{def:fejer}Third, suppose that $\nu$ is supported in $[\mu-M,\mu+M]$ and has a bounded density near $\mu$. Put $x=\mu+M\cos a$,
+let $F_m$ be the Fej\'er kernel and test with
+$p(x)=\bigl(F_m(a-\tfrac\pi2)+F_m(a+\tfrac\pi2)\bigr)/\bigl(F_m(0)+F_m(\pi)\bigr)$, a polynomial in $x$ of degree less
+than $m$ with $p(\mu)=1$ and $\abs{p(x)}\le C\min\bigl(1,(m\abs{x-\mu})^{-2}\bigr)$. Hence $\int p^2\,d\nu\le C'/m$, so
+$\lambda_N(\mu)\le C''/N$; much finer asymptotics are known \cite{MNT91}. The change is then at most $C/R$, and the
+range needed for accuracy $\varepsilon$ is $O(1/\varepsilon)$, in agreement with the law for periodic metals in
+\cite{PK05,Pro06}.
+
+On a half-line nothing is lost. \phantomsection\label{def:jacobi}Let $H$ be a bounded Jacobi operator,
+$(H\psi)_n=a_{n+1}\psi_{n+1}+b_{n+1}\psi_n+a_n\psi_{n-1}$ on $\ell^2(\{0,1,\dots\})$, with $a_n>0$ for $n\ge1$,
+$a_0=0$ and $\psi_{-1}=0$. Let $x_0=0$ and $B_R=\{0,\dots,R\}$.
+
+\begin{proposition}\label{prop:half}
+For every $\mu\in\RR$ and every integer $R\ge0$, the supremum of $\nu_1((-\infty,\mu))-\nu_2((-\infty,\mu))$ over pairs of self-adjoint
+operators $H_1$, $H_2$ on $\ell^2(B_{R+1})\oplus\cK$, with $\cK$ arbitrary and $H_i\delta_x=H\delta_x$ for $x\in B_R$,
+equals $\lambda_{R+2}(\mu)$.
+\end{proposition}
+
+\begin{proof}
+The upper bound follows from the proof of \cref{prop:CMS}, since both measures have the moments of $\nu$. \phantomsection\label{def:Jtau}For the lower bound let $J_\tau$ be
+the matrix of size $R+2$ with the entries of $H$, except that the last diagonal entry is $\tau$, and let
+$H_\tau=J_\tau\oplus0$. It agrees with $H$ on $B_R$. The eigenvalues of $J_\tau$ increase strictly with $\tau$, and
+the mass at an eigenvalue $x$ is $\bigl(\sum_{k\le R+1}p_k(x)^2\bigr)^{-1}$. If $p_{R+1}(\mu)\ne0$, there is one $\tau$
+for which $\mu$ is an eigenvalue \cite{Akh65,Sim98}; moving $\tau$ slightly up or down moves this eigenvalue to one
+side of $\mu$ or the other, and the two masses below $\mu$ differ by nearly $\lambda_{R+2}(\mu)$. If $p_{R+1}(\mu)=0$,
+then $\mu$ is an eigenvalue of the matrix of size $R+1$, with mass $\lambda_{R+1}(\mu)=\lambda_{R+2}(\mu)$. As
+$\tau\to\pm\infty$ the matrix $J_\tau$ has an eigenvalue tending to $\mu$ from below, respectively from above, with mass
+tending to this number, while the mass of the eigenvalue that leaves for infinity tends to zero.
+\end{proof}
+
+Consequently the largest change from $H$ itself lies between $\frac12\lambda_{R+2}(\mu)$ and
+$\lambda_{R+2}(\mu)$.
+
+\begin{corollary}\label{cor:random}
+Let $a_n=1$ and let $b_{n+1}$ be independent, identically distributed, bounded and not constant. For fixed $\mu$,
+almost surely the supremum $\Lambda_R$ of \cref{prop:half} satisfies
+\[
+\lim_{R\to\infty}R^{-1}\log\Lambda_R=-2\gamma(\mu)<0,
+\]
+where $\gamma(\mu)$ is the Lyapunov exponent.
+\end{corollary}
+
+\begin{proof}
+The vector $(p_{n},p_{n-1})$ is a product of independent transfer matrices applied to $(1,0)$. By Furstenberg's theorem
+$\gamma(\mu)>0$, and for a fixed initial vector the logarithm of the norm of the product, divided by $n$, converges
+almost surely to $\gamma(\mu)$ \cite{Fur63,BL85}. Hence $\sum_{k\le R+1}p_k(\mu)^2=e^{2\gamma(\mu)R+o(R)}$.
+\end{proof}
+
+\phantomsection\label{def:free}For the free chain, $a_n=1$, $b_n=0$ and $\mu=2\cos\phi$ with $0<\phi<\pi$, one has
+$p_k(\mu)=\sin((k+1)\phi)/\sin\phi$. Hence $\Lambda_R$ behaves like $(4-\mu^2)/(2R)$, and at $\mu=0$ it equals
+$1/\lceil(R+2)/2\rceil$ exactly. \Cref{fig:half} shows both regimes.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\begin{semilogyaxis}[width=0.82\textwidth,height=0.46\textwidth,xlabel={$R$},ylabel={$\lambda_{R+2}(0)$},
+  xmin=0,xmax=150,ymin=1e-20,ymax=3,legend pos=south west,legend cell align=left,legend style={font=\small,draw=none}]
+\addplot[black,thick] table[x=R,y=lam] {fig_free.dat};
+\addlegendentry{free chain}
+\addplot[black] table[x=R,y=lam] {fig_rand.dat};
+\addlegendentry{one random chain}
+\addplot[black,dashed,domain=0:146,samples=50] {exp(-0.314*x)};
+\addlegendentry{$e^{-2\gamma R}$}
+\end{semilogyaxis}
+\end{tikzpicture}
+\caption{The exact value of $\Lambda_R=\lambda_{R+2}(0)$, the supremum of the difference of
+$\ip{\delta_0}{1_{(-\infty,0)}(\cdot)\delta_0}$ between two operators that agree with $H$ on $\{0,\dots,R\}$. The random chain has
+$a_n=1$ and $b_n$ uniform on $[-2,2]$. Its exponent $\gamma(0)\approx0.157$ is estimated from products of
+$4\cdot10^5$ transfer matrices.}
+\label{fig:half}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+
+\emph{Self-consistent potentials.} In a Hartree or Kohn--Sham calculation a change of the exterior also changes the
+\phantomsection\label{def:W}potential inside $B_R$, by some $W\ne0$. The hypothesis of \cref{lem:identity} then fails:
+$(H'-w)\theta G(w)f=f+g_w+W\theta G(w)f$, and the last term is not confined to the shell. For gapped $H$ it is as small
+as $W$, but the Coulomb potential of a charge outside the ball need not be small inside it, so what is missing is a
+screening estimate that gives this. For localized $H$ the term is of size $\norm{W}/t$ in norm and \cref{lem:compare}
+cannot be applied as it stands.
+
+\emph{Metals in two and more dimensions.} The third consequence of \cref{prop:CMS} gives $C/R$ when $H$ is bounded and the spectral measure of
+$\delta_{x_0}$ has a bounded density near $\mu$. Whether this is
+the true order of the largest change on $\ZZ^d$, $d\ge2$, is open. The step of \cref{prop:half} that fails is the
+converse. A measure with the right moments that attains the bound need not be the spectral measure of any operator that
+agrees with $H$ on $B_R$. The reason is that $H$ also fixes matrix elements which the measure of one vector does not
+see.
+
+\emph{The interior of a chain.} For a site in the middle of $\ZZ$ the exterior consists of two half-lines, and $H'$ may
+change them independently. The same failure occurs: the canonical representations of the moment problem for
+$\delta_{x_0}$ do not describe the operators obtained in this way, and the exact supremum is not given by
+\cref{prop:half}.
+
+\emph{Interacting particles.} For weakly interacting gapped lattice fermions \cite{Teu26} gives stretched exponential
+bounds. Beyond weak interactions the step that fails here is \cref{lem:identity}, which compares two resolvents of a
+one-particle operator at one energy.
+For many particles the ground state energy itself moves by an unbounded amount when the exterior changes, so no single
+contour serves both systems.
+
+\section*{Data availability}
+\addcontentsline{toc}{section}{Data availability}
+No observational data were used. The values plotted in \cref{fig:half} are computed by the script \texttt{fig.py}.
+
+\begin{flushleft}
+Source files and the script:\\
+\url{https://github.com/yspennstate/nearsightedness-noninteracting-fermions}\\
+The public description of Math Brain:\\
+\url{https://github.com/yspennstate/math-brain-public}\\
+The Math Brain research atlas:\\
+\url{https://yspennstate.github.io/math-brain/}
+\end{flushleft}
+
+\section*{Acknowledgments}
+\addcontentsline{toc}{section}{Acknowledgments}
+This work was done with AI agents, Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory
+that Claude and Codex (OpenAI) agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also
+the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Funding}
+\addcontentsline{toc}{section}{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons
+Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex
+Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the
+BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits
+program (credit 530550103).
+
+\section*{Declaration of competing interest}
+\addcontentsline{toc}{section}{Declaration of competing interest}
+The author has a management role and holds equity in Convex Nexus Capital, which is included in the funding declaration
+above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+\addcontentsline{toc}{section}{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a research project on AI systems working on problems in mathematics and mathematical physics. The
+author chose the area, set the goals and directed the agents.
+
+The principle studied here is due to Kohn \cite{Kohn96}, and Prodan and Kohn \cite{PK05} formulated it for perturbations
+of any amplitude. The inequalities of \cref{sec:moments} go back to Chebyshev, Markov and Stieltjes and are cited from
+\cite{Akh65,Fre71}. The use of local moments is the recursion method \cite{HHK72,Nex78}. The proofs of the two
+theorems use the Combes--Thomas estimate \cite{CT73} and the fractional moment method of Aizenman and Molchanov
+\cite{AM93}. Prodan \cite{Pro06} treated periodic systems in one dimension, and Teufel \cite{Teu26} gapped lattice
+fermions with weak interactions.
+
+AI agents running Claude models (Anthropic) developed the statements and proofs, compiled the references, wrote the
+script and the text, and produced the figure. The only computation is the one behind \cref{fig:half}. No proof assistant was used, and no outside mathematician has refereed the paper. The author
+takes full responsibility for the mathematical claims, the citations and any remaining errors.
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+
+{\footnotesize
+\begin{thebibliography}{AENSS06}
+\setlength{\itemsep}{1pt}
+\raggedright
+
+\bibitem[AENSS06]{AENSS06} M.~Aizenman, A.~Elgart, S.~Naboko, J.~H.~Schenker and G.~Stolz, Moment analysis for
+localization in random Schr\"odinger operators, \emph{Invent. Math.} \textbf{163} (2006), 343--413.
+\url{https://doi.org/10.1007/s00222-005-0463-y}
+
+\bibitem[AG98]{AG98} M.~Aizenman and G.~M.~Graf, Localization bounds for an electron gas, \emph{J. Phys. A} \textbf{31}
+(1998), 6783--6806. \url{https://doi.org/10.1088/0305-4470/31/32/004}
+
+\bibitem[Akh65]{Akh65} N.~I.~Akhiezer, \emph{The classical moment problem and some related questions in analysis},
+Oliver \& Boyd, 1965.
+
+\bibitem[AM93]{AM93} M.~Aizenman and S.~Molchanov, Localization at large disorder and at extreme energies: an elementary
+derivation, \emph{Comm. Math. Phys.} \textbf{157} (1993), 245--278. \url{https://doi.org/10.1007/BF02099760}
+
+\bibitem[AW15]{AW15} M.~Aizenman and S.~Warzel, \emph{Random operators: disorder effects on quantum spectra and
+dynamics}, Graduate Studies in Mathematics 168, American Mathematical Society, 2015.
+
+\bibitem[BBR13]{BBR13} M.~Benzi, P.~Boito and N.~Razouk, Decay properties of spectral projectors with applications to
+electronic structure, \emph{SIAM Rev.} \textbf{55} (2013), 3--64. \url{https://doi.org/10.1137/100814019}
+
+\bibitem[BL85]{BL85} P.~Bougerol and J.~Lacroix, \emph{Products of random matrices with applications to Schr\"odinger
+operators}, Birkh\"auser, 1985.
+
+\bibitem[BST26]{BST26} L.~Becker, H.~P.~Singh and S.~Teufel, Quantum Dobrushin comparison and locality of fermionic
+equilibrium states, preprint, 2026. \url{https://arxiv.org/abs/2611.27873}
+
+\bibitem[CO16]{CO16} H.~Chen and C.~Ortner, QM/MM methods for crystalline defects. Part 1: locality of the tight
+binding model, \emph{Multiscale Model. Simul.} \textbf{14} (2016), 232--264.
+\url{https://doi.org/10.1137/15M1022628}
+
+\bibitem[CT73]{CT73} J.~M.~Combes and L.~Thomas, Asymptotic behaviour of eigenfunctions for multiparticle
+Schr\"odinger operators, \emph{Comm. Math. Phys.} \textbf{34} (1973), 251--270.
+\url{https://doi.org/10.1007/BF01646473}
+
+\bibitem[DGM19]{DGM19} A.~Dietlein, M.~Gebert and P.~M\"uller, Perturbations of continuum random Schr\"odinger operators
+with applications to Anderson orthogonality and the spectral shift function, \emph{J. Spectr. Theory} \textbf{9} (2019),
+921--965. \url{https://doi.org/10.4171/JST/267}. Preprint \url{https://arxiv.org/abs/1701.02956}
+
+\bibitem[EGS05]{EGS05} A.~Elgart, G.~M.~Graf and J.~H.~Schenker, Equality of the bulk and edge Hall conductances in a
+mobility gap, \emph{Comm. Math. Phys.} \textbf{259} (2005), 185--221.
+\url{https://doi.org/10.1007/s00220-005-1369-7}
+
+\bibitem[Fre71]{Fre71} G.~Freud, \emph{Orthogonal polynomials}, Pergamon Press, 1971.
+
+\bibitem[Fur63]{Fur63} H.~Furstenberg, Noncommuting random products, \emph{Trans. Amer. Math. Soc.} \textbf{108} (1963),
+377--428. \url{https://doi.org/10.1090/S0002-9947-1963-0163345-0}
+
+\bibitem[HHK72]{HHK72} R.~Haydock, V.~Heine and M.~J.~Kelly, Electronic structure based on the local atomic environment
+for tight-binding bands, \emph{J. Phys. C} \textbf{5} (1972), 2845--2858.
+\url{https://doi.org/10.1088/0022-3719/5/20/004}
+
+\bibitem[HTW22]{HTW22} J.~Henheik, S.~Teufel and T.~Wessel, Local stability of ground states in locally gapped and
+weakly interacting quantum spin systems, \emph{Lett. Math. Phys.} \textbf{112} (2022), 9.
+\url{https://doi.org/10.1007/s11005-021-01494-y}
+
+\bibitem[Kohn96]{Kohn96} W.~Kohn, Density functional and density matrix method scaling linearly with the number of
+atoms, \emph{Phys. Rev. Lett.} \textbf{76} (1996), 3168--3171. \url{https://doi.org/10.1103/PhysRevLett.76.3168}
+
+\bibitem[MNT91]{MNT91} A.~M\'at\'e, P.~Nevai and V.~Totik, Szeg\H{o}'s extremum problem on the unit circle,
+\emph{Ann. of Math.} \textbf{134} (1991), 433--453. \url{https://doi.org/10.2307/2944352}
+
+\bibitem[Nex78]{Nex78} C.~M.~M.~Nex, Estimation of integrals with respect to a density of states, \emph{J. Phys. A}
+\textbf{11} (1978), 653--663. \url{https://doi.org/10.1088/0305-4470/11/4/006}
+
+\bibitem[PGP06]{PGP06} E.~Prodan, S.~R.~Garcia and M.~Putinar, Norm estimates of complex symmetric operators applied to
+quantum systems, \emph{J. Phys. A} \textbf{39} (2006), 389--400. \url{https://doi.org/10.1088/0305-4470/39/2/009}
+
+\bibitem[PK05]{PK05} E.~Prodan and W.~Kohn, Nearsightedness of electronic matter, \emph{Proc. Natl. Acad. Sci. USA}
+\textbf{102} (2005), 11635--11638. \url{https://doi.org/10.1073/pnas.0505436102}. Preprint
+\url{https://arxiv.org/abs/cond-mat/0503124}
+
+\bibitem[Pro06]{Pro06} E.~Prodan, Nearsightedness of electronic matter in one dimension, \emph{Phys. Rev. B}
+\textbf{73} (2006), 085108. \url{https://doi.org/10.1103/PhysRevB.73.085108}. Preprint
+\url{https://arxiv.org/abs/cond-mat/0506687}
+
+\bibitem[RS80]{RS80} M.~Reed and B.~Simon, \emph{Methods of modern mathematical physics. I: Functional analysis},
+revised and enlarged edition, Academic Press, 1980.
+
+\bibitem[Sim98]{Sim98} B.~Simon, The classical moment problem as a self-adjoint finite difference operator, \emph{Adv.
+Math.} \textbf{137} (1998), 82--203. \url{https://doi.org/10.1006/aima.1998.1728}
+
+\bibitem[TCO22]{TCO22} J.~Thomas, H.~Chen and C.~Ortner, Body-ordered approximations of atomic properties,
+\emph{Arch. Ration. Mech. Anal.} \textbf{246} (2022), 1--60. \url{https://doi.org/10.1007/s00205-022-01809-w}
+
+\bibitem[Teu26]{Teu26} S.~Teufel, Local determination of low-energy states in gapped fermion systems with weak
+long-range interactions, preprint, 2026. \url{https://arxiv.org/abs/2610.40337}
+
+\bibitem[MB1]{MathBrainRepo} Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026.
+\url{https://github.com/yspennstate/math-brain-public}
+
+\bibitem[MB2]{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239},
+\url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+
+\bibitem[BF]{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026.
+\url{https://github.com/yspennstate/brain-framework-public}
+
+\end{thebibliography}}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+\addcontentsline{toc}{section}{Table of notation}
+{\small\setlength{\LTpre}{2pt}\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.21\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.11\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$H$, $H'$ & reference operator; operator agreeing with it on a ball & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:question]{page~\pageref*{def:question}}\\
+$\RR$, $\ZZ$, $\EE$; $\Re$, $\Im$, $\bar z$; $\oplus$, $\#$ & reals, integers, expectation; real part, imaginary part, complex conjugate; direct sum, number of elements & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:question]{page~\pageref*{def:question}}\\
+$1_I$, $\norm{\cdot}$, $\ip{\cdot}{\cdot}$ & indicator or spectral projection of $I$; norm; scalar product, linear in the second entry & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:norms]{page~\pageref*{def:norms}}\\
+$R$, $B_R$, $B_r$, $r$, $x$ & radius of agreement; open Euclidean ball of radius $R$ or $r$; a radius; a point & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$R$, $B_R$ (lattice) & the same for the $\ell^1$ ball of $\ZZ^d$, or a graph ball & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$\mu$; $P$, $P'$ & Fermi energy; spectral projections of $H$ and $H'$ below $\mu$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:question]{page~\pageref*{def:question}}\\
+$\fh_0$, $\fh_1$, $\fh$, $\fh'$ & common space; a complement; the spaces of $H$ and $H'$ & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:spaces]{page~\pageref*{def:spaces}}\\
+$\cK$ & arbitrary Hilbert space carrying the exterior of $H'$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$G(z)$, $G'(z)$ & resolvents $(H-z)^{-1}$, $(H'-z)^{-1}$ & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:spaces]{page~\pageref*{def:spaces}}\\
+$G(x,y;z)$ & matrix element of $G(z)$ on the lattice & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$z$, $w$, $t$ (energies) & complex energy off the real line; $w$ is $z$ or $\bar z$; height above $\mu$ & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[lem:identity]{page~\pageref*{lem:identity}}\par\vspace{2pt}\hyperref[def:mY]{page~\pageref*{def:mY}}\\
+$f$ (\cref{sec:intro}) & any vector of the space on which $H$ acts & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:rate]{page~\pageref*{def:rate}}\\
+$f$, $u_w$, $g_w$ & test vector; vector solving both equations; commutator term & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[lem:identity]{page~\pageref*{lem:identity}}\\
+$\nu$, $\nu'$ & spectral measures of the test vector for $H$, $H'$ & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:mY]{page~\pageref*{def:mY}}\\
+$\nu_1$, $\nu_2$, $H_1$, $H_2$ & two operators agreeing with $H$ on $B_R$ and their measures & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[prop:half]{page~\pageref*{prop:half}}\\
+$m(t)$, $m'(t)$, $Y(t)$ & imaginary part of the resolvent of $H$, and of $H'$; size of the commutator term & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:mY]{page~\pageref*{def:mY}}\par\vspace{2pt}\hyperref[def:omega]{page~\pageref*{def:omega}}\\
+$\eta$, $\mathcal E(\eta)$, $I$ & cut point; the bound built from it; half-line of energies & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:I]{page~\pageref*{def:I}}\\
+$\omega$ & either of the measures $\nu$, $\nu'$ & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:omega]{page~\pageref*{def:omega}}\\
+$h$, $D(t)$ & $1_{(-\infty,\mu)}+\frac121_{\{\mu\}}$; real part of the resolvent difference & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:hD]{page~\pageref*{def:hD}}\\
+$A$, $V$, $D$, $d$ & magnetic potential; electric potential; $-i\nabla-A$; dimension & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$\Delta$, $\rho$, $L$ & distance from $\mu$ to $\sigma(H)$; radius of the inner ball; $R-\rho$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:gap]{page~\pageref*{def:gap}}\\
+$\alpha$ & Combes--Thomas rate of $H$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:gap]{page~\pageref*{def:gap}}\\
+$w$, $H_w$, $Q$, $M$, $U$, $B$, $c_1$, $r'$ & weight, conjugated operator, the operators and constant of the Combes--Thomas proof; outer radius of a shell & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[def:CTweights]{page~\pageref*{def:CTweights}}\\
+$u$, $v$ & functions in the form identities of the gapped case; $u$ is also a function in the domain of $H$ & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[def:CTweights]{page~\pageref*{def:CTweights}}\\
+$\theta$ & cut-off function equal to one near the support of $f$ & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[def:theta]{page~\pageref*{def:theta}}\\
+$\chi$, $S$, $S_+$, $c$, $c_2$ & cut-off function, shells and constants & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[def:cutoff]{page~\pageref*{def:cutoff}}\\
+$\lambda_{R+2}(\mu)$, $\gamma(\mu)$ (\cref{sec:intro}) & Christoffel function and Lyapunov exponent as quoted among the main results & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:chrintro]{page~\pageref*{def:chrintro}}\\
+$T$, $\beta$, $V(x)$, $q$ & adjacency operator; disorder strength; random potential; its density & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$\delta_x$, $\cA_R$ & unit vector at $x$; the class of admissible $H'$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$s$, $C_s$, $\sigma$ & fractional moment exponent, constant and rate & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$X_R$, $\kappa$ & random bound; its decay rate & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:XR]{page~\pageref*{def:XR}}\\
+$\Sigma_R$ & shell of the lattice ball & \hyperref[sec:anderson]{Section~\ref*{sec:anderson}} & \hyperref[def:shell]{page~\pageref*{def:shell}}\\
+$\lambda_N(\mu)$, $N$, $p$, $p_k$, $X$, $x_0$ & Christoffel function; bound for the degree; polynomial; orthonormal polynomials of $\nu$; vertex set of the graph; vertex of the orbital & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:Christoffel]{page~\pageref*{def:Christoffel}}\par\vspace{2pt}\hyperref[def:graph]{page~\pageref*{def:graph}}\\
+$M$, $\Delta$, $T_n$ (\cref{sec:moments}) & outer and inner distances of the spectrum from $\mu$; Chebyshev polynomial & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:cheb]{page~\pageref*{def:cheb}}\\
+$F_m$, $m$, $a$, $p(x)$ (Fej\'er argument) & Fej\'er kernel; its order; angle with $x=\mu+M\cos a$; test polynomial & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:fejer]{page~\pageref*{def:fejer}}\\
+$\psi$, $\psi_n$ & vector on which the Jacobi operator acts & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:jacobi]{page~\pageref*{def:jacobi}}\\
+$a_n$, $b_n$, $J_\tau$, $H_\tau$, $\tau$ & Jacobi coefficients; truncated matrix with free last entry $\tau$ and its extension by zero & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:jacobi]{page~\pageref*{def:jacobi}}\par\vspace{2pt}\hyperref[def:Jtau]{page~\pageref*{def:Jtau}}\\
+$\Lambda_R$, $\gamma(\mu)$ & largest change on the half-line; Lyapunov exponent & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[cor:random]{page~\pageref*{cor:random}}\\
+$\phi$ & angle with $\mu=2\cos\phi$ & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:free]{page~\pageref*{def:free}}\\
+$W$ & change of the potential inside $B_R$ in a self-consistent calculation & \hyperref[sec:open]{Section~\ref*{sec:open}} & \hyperref[def:W]{page~\pageref*{def:W}}\\
+$C$ & constant which may change from line to line (also $C'$, $C''$) & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:norms]{page~\pageref*{def:norms}}\\
+$\abs{\cdot}$, $\abs{\cdot}_1$ & Euclidean length or absolute value; $\ell^1$ length on $\ZZ^d$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\par\vspace{2pt}\hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$\sigma(H)$, $\dist$ & spectrum of $H$; distance & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:gap]{page~\pageref*{def:gap}}\\
+$L^2$, $\ell^2$, $\RR^d$, $\ZZ^d$ & square integrable functions, square summable sequences; Euclidean space and lattice of dimension $d$ & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\par\vspace{2pt}\hyperref[def:anderson]{page~\pageref*{def:anderson}}\\
+$i$ & imaginary unit & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:H]{page~\pageref*{def:H}}\\
+$o(\cdot)$ & terms of smaller order & \hyperref[sec:intro]{Section~\ref*{sec:intro}} & \hyperref[def:norms]{page~\pageref*{def:norms}}\\
+$\varepsilon$ & accuracy asked of the spectral projection & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:fejer]{page~\pageref*{def:fejer}}\\
+$j$, $k$ & integer indices & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:Christoffel]{page~\pageref*{def:Christoffel}}\par\vspace{2pt}\hyperref[def:j]{page~\pageref*{def:j}}\\
+$\varepsilon_R$, $M$ (\cref{sec:anderson}), $\zeta$, $\kappa_0$ & mean shell bound; mean bound for $m$; a number with $\Im\zeta>0$; large-$t$ rate & \hyperref[sec:anderson]{Section~\ref*{sec:anderson}} & \hyperref[def:epsR]{page~\pageref*{def:epsR}}\\
+$\norm V_\infty$ & supremum norm of the potential & \hyperref[sec:gap]{Section~\ref*{sec:gap}} & \hyperref[lem:CT]{page~\pageref*{lem:CT}}\\
+$n$ & integer index & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:cheb]{page~\pageref*{def:cheb}}\\
+$\pi$ & the circle constant & \hyperref[sec:lemmas]{Section~\ref*{sec:lemmas}} & \hyperref[eq:E]{page~\pageref*{eq:E}}\\
+$O(\cdot)$ & terms of at most that order & \hyperref[sec:moments]{Section~\ref*{sec:moments}} & \hyperref[def:fejer]{page~\pageref*{def:fejer}}\\
+\end{longtable}}
+
+\end{document}

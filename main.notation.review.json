@@ -1,0 +1,181 @@
+{
+ "source": "4d34dec1ee8a8ba1cd0dc3f24fca61fcd52d4f6ae0cb8ed05d6937299e26834c",
+ "items": {
+  "70:target-row-2@def:question": {
+   "row": 2,
+   "reason": "standard symbols for reals and expectation, used without definition"
+  },
+  "70:target-row-23@def:CTweights": {
+   "row": 23,
+   "reason": "outer radius appears there inside the ball subscript"
+  },
+  "70:target-row-37@def:jacobi,def:Jtau": {
+   "row": 37,
+   "reason": "diagonal coefficient appears with shifted index at destination"
+  },
+  "66:b_{n+1}@sec:moments": {
+   "row": 37,
+   "reason": "shifted index of the diagonal Jacobi coefficient"
+  },
+  "70:e^{-2\\alphaR}": {
+   "row": 22,
+   "reason": "exponential decay written with the Combes Thomas rate of this row"
+  },
+  "70:B_{R+1}": {
+   "row": 5,
+   "reason": "lattice ball of the next radius, same family"
+  },
+  "70:B_\\rho": {
+   "row": 21,
+   "reason": "ball whose radius is the inner radius listed here"
+  },
+  "70:e^{-2\\alphaL}": {
+   "row": 22,
+   "reason": "exponential decay written with the Combes Thomas rate of this row"
+  },
+  "70:e^{-\\sigma\\absx_1}": {
+   "row": 30,
+   "reason": "exponential decay with the fractional moment rate listed here"
+  },
+  "70:e^{-\\kappaR}": {
+   "row": 31,
+   "reason": "exponential decay with the rate of the random bound"
+  },
+  "70:\\delta_0": {
+   "row": 29,
+   "reason": "the unit lattice vector at the origin, same family"
+  },
+  "70:e^{-\\kappaR/2}": {
+   "row": 31,
+   "reason": "exponential decay with the rate of the random bound"
+  },
+  "70:e^{-2\\gamma(\\mu)R}": {
+   "row": 38,
+   "reason": "exponential decay with the Lyapunov exponent listed here"
+  },
+  "70:g_\\barz": {
+   "row": 13,
+   "reason": "commutator term at the conjugate energy, same family"
+  },
+  "70:g_z": {
+   "row": 13,
+   "reason": "commutator term at the energy z, same family"
+  },
+  "70:u_z": {
+   "row": 13,
+   "reason": "vector solving both equations at the energy z"
+  },
+  "70:u_\\barz": {
+   "row": 13,
+   "reason": "vector solving both equations at the conjugate energy"
+  },
+  "70:t^2": {
+   "row": 11,
+   "reason": "square of the height above the Fermi energy"
+  },
+  "70:t^{-2}": {
+   "row": 11,
+   "reason": "inverse power of the height above the Fermi energy"
+  },
+  "70:t^{-1}": {
+   "row": 11,
+   "reason": "inverse power of the height above the Fermi energy"
+  },
+  "70:e^{-\\alpha(r-\\rho-1)}": {
+   "row": 22,
+   "reason": "exponential decay written with the Combes Thomas rate of this row"
+  },
+  "70:e^\\pmw": {
+   "row": 23,
+   "reason": "exponential of the weight function listed in this row"
+  },
+  "70:e^{-w}": {
+   "row": 23,
+   "reason": "exponential of the weight function listed in this row"
+  },
+  "70:e^w": {
+   "row": 23,
+   "reason": "exponential of the weight function listed in this row"
+  },
+  "70:M^{-1/2}": {
+   "row": 23,
+   "reason": "power of the positive operator M listed here"
+  },
+  "70:u^2": {
+   "row": 24,
+   "reason": "squared norm or modulus of the function u"
+  },
+  "70:c_1^2": {
+   "row": 23,
+   "reason": "square of the constant c one listed here"
+  },
+  "70:M^{1/2}": {
+   "row": 23,
+   "reason": "power of the positive operator M listed here"
+  },
+  "70:\\chi^2": {
+   "row": 26,
+   "reason": "square of the cut off function listed here"
+  },
+  "70:u_{L^2(S_+)}": {
+   "row": 26,
+   "reason": "norm of u over the outer shell listed here"
+  },
+  "70:e^{-\\alphaL}": {
+   "row": 22,
+   "reason": "exponential decay written with the Combes Thomas rate of this row"
+  },
+  "70:\\Delta^2": {
+   "row": 21,
+   "reason": "square of the distance to the spectrum listed here"
+  },
+  "70:d^2": {
+   "row": 20,
+   "reason": "square of the dimension listed in this row"
+  },
+  "70:e^{-\\sigmaR}": {
+   "row": 30,
+   "reason": "exponential decay with the fractional moment rate listed here"
+  },
+  "70:e^{\\pm\\kappa_0\\min(\\absx_1,n)}": {
+   "row": 49,
+   "reason": "exponential weight with the large time rate listed here"
+  },
+  "70:e^{-\\kappa_0\\absy_1}": {
+   "row": 49,
+   "reason": "exponential decay with the large time rate listed here"
+  },
+  "70:e^{-2\\kappa_0R}": {
+   "row": 49,
+   "reason": "exponential decay with the large time rate listed here"
+  },
+  "70:p^2": {
+   "row": 33,
+   "reason": "square of the test polynomial listed in this row"
+  },
+  "70:\\delta_{x_0}": {
+   "row": 29,
+   "reason": "unit vector at the chosen vertex, same family"
+  },
+  "70:H^j": {
+   "row": 1,
+   "reason": "a power of the reference operator listed here"
+  },
+  "70:M^2": {
+   "row": 34,
+   "reason": "square of the outer spectral distance listed here"
+  },
+  "70:p_{R+1}": {
+   "row": 33,
+   "reason": "orthonormal polynomial of the next degree, same family"
+  },
+  "70:e^{2\\gamma(\\mu)R+o(R)}": {
+   "row": 38,
+   "reason": "exponential growth with the Lyapunov exponent listed here"
+  },
+  "70:e^{-2\\gammaR}": {
+   "row": 38,
+   "reason": "exponential decay with the Lyapunov exponent listed here"
+  }
+ }
+}
